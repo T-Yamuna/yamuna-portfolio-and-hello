@@ -15,8 +15,8 @@ function Avatar() {
         <img
           src={profile.photoUrl}
           alt={`Portrait of ${profile.name}`}
-          width={320}
-          height={320}
+          width={720}
+          height={720}
           fetchPriority="high"
           decoding="async"
           className="relative size-full rounded-full border-4 border-card object-cover shadow-lift"

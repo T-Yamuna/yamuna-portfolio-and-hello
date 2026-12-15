@@ -4,6 +4,9 @@
  * the site then shows that control as "coming soon" instead of a broken link.
  */
 
+import resumeFile from "@/assets/Yamuna_T_Resume.pdf.asset.json";
+import profilePhoto from "@/assets/yamuna-profile.webp.asset.json";
+
 export const profile = {
   name: "Yamuna T",
   initials: "YT",
@@ -11,9 +14,9 @@ export const profile = {
   intro:
     "Passionate about technology and interested in building useful, user-friendly web applications. Always eager to learn new technologies and improve my skills.",
   /** URL of the profile photo. Empty shows the YT initials avatar. */
-  photoUrl: "",
+  photoUrl: profilePhoto.url as string,
   /** URL of the resume PDF. */
-  resumeUrl: "",
+  resumeUrl: resumeFile.url as string,
   email: "t.yamuna3103@gmail.com",
   /** Phone number with country code, e.g. "+91 98765 43210". Also used for WhatsApp. */
   phone: "+91 7305605030",

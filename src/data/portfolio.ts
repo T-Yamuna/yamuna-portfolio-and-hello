@@ -18,7 +18,7 @@ export const profile = {
   /** Phone number with country code, e.g. "+91 98765 43210". Also used for WhatsApp. */
   phone: "+91 7305605030",
   linkedinUrl: "https://www.linkedin.com/in/tyamuna0331",
-  githubUrl: "",
+  githubUrl: "https://github.com/T-Yamuna",
   /**
    * Formspree form ID (the part after https://formspree.io/f/).
    * Until this is set, the contact form cannot deliver messages and says so.

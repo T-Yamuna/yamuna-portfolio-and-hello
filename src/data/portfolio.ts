@@ -88,7 +88,7 @@ export const projects = [
     description:
       "Recognizes hand gestures in real time and converts them into speech, using MediaPipe and OpenCV with Random Forest classification.",
     tech: ["Python", "MediaPipe", "OpenCV", "Random Forest"],
-    codeUrl: "",
+    codeUrl: "https://github.com/T-Yamuna/final-year-project",
     demoUrl: "",
   },
   {
@@ -96,15 +96,15 @@ export const projects = [
     tag: "Web project",
     description: "A QR code generator built with HTML, CSS and JavaScript.",
     tech: ["HTML", "CSS", "JavaScript"],
-    codeUrl: "",
-    demoUrl: "",
+    codeUrl: "https://github.com/T-Yamuna/QRCode-Generator",
+    demoUrl: "https://t-yamuna.github.io/QRCode-Generator/",
   },
   {
     title: "StreamFlix – Netflix-Inspired Landing Page",
     tag: "Web project",
     description: "A Netflix-inspired landing page built with HTML and CSS.",
     tech: ["HTML", "CSS"],
-    codeUrl: "",
+    codeUrl: "https://github.com/T-Yamuna/Landing_Page",
     demoUrl: "",
   },
   {

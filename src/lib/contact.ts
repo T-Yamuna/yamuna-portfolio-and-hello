@@ -59,8 +59,7 @@ export async function sendContactMessage(
       }),
     });
     if (!response.ok) return "failed";
-    const body = (await response.json()) as { success?: unknown };
-    return body.success === true || body.success === "true" ? "sent" : "failed";
+return "sent";
   } catch {
     return "failed";
   }

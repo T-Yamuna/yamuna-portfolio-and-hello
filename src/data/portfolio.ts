@@ -14,9 +14,9 @@ export const profile = {
   intro:
     "Passionate about technology and interested in building useful, user-friendly web applications. Always eager to learn new technologies and improve my skills.",
   /** URL of the profile photo. Empty shows the YT initials avatar. */
-  photoUrl: profilePhoto.url as string,
+  photoUrl: "/WhatsApp Image 2026-12-15 at 2.07.50 PM.jpeg",
   /** URL of the resume PDF. */
-  resumeUrl: resumeFile.url as string,
+  resumeUrl: "/Yamuna__Resume.pdf",
   email: "t.yamuna3103@gmail.com",
   /** Phone number with country code, e.g. "+91 98765 43210". Also used for WhatsApp. */
   phone: "+91 7305605030",

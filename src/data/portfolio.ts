@@ -4,8 +4,6 @@
  * the site then shows that control as "coming soon" instead of a broken link.
  */
 
-import resumeFile from "@/assets/Yamuna_T_Resume.pdf.asset.json";
-import profilePhoto from "@/assets/yamuna-profile.webp.asset.json";
 
 export const profile = {
   name: "Yamuna T",

@@ -25,7 +25,7 @@ export function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | ContactResult>("idle");
-  const connected = profile.formspreeFormId.trim() !== "";
+  const connected = profile.email.trim() !== "";
 
   const update = (field: ContactField, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -43,7 +43,7 @@ export function ContactForm() {
     }
     setErrors({});
     setStatus("sending");
-    const result = await sendContactMessage(checked.values, profile.formspreeFormId);
+    const result = await sendContactMessage(checked.values, profile.email);
     setStatus(result);
     if (result === "sent") setValues(empty);
   };

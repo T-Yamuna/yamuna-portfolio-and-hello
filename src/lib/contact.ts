@@ -35,23 +35,32 @@ export function validateContact(
 }
 
 /**
- * Delivers the message through Formspree. Reports "sent" only when Formspree
- * confirms it accepted the message; never assumes success.
+ * Delivers the message to the owner's inbox through FormSubmit, which needs
+ * no account or key: the inbox address is the form's address. Reports "sent"
+ * only when FormSubmit confirms it accepted the message; never assumes success.
  */
 export async function sendContactMessage(
   values: ContactValues,
-  formspreeFormId: string,
+  recipientEmail: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<ContactResult> {
-  const formId = formspreeFormId.trim();
-  if (!formId) return "not_configured";
+  const recipient = recipientEmail.trim();
+  if (!recipient) return "not_configured";
   try {
-    const response = await fetchImpl(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
+    const response = await fetchImpl(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(values),
+      // Give up after a minute rather than leave the visitor on "Sending…" forever.
+      signal: AbortSignal.timeout(60_000),
+      body: JSON.stringify({
+        ...values,
+        _subject: `Portfolio message: ${values.subject}`,
+        _template: "table",
+      }),
     });
-    return response.ok ? "sent" : "failed";
+    if (!response.ok) return "failed";
+    const body = (await response.json()) as { success?: unknown };
+    return body.success === true || body.success === "true" ? "sent" : "failed";
   } catch {
     return "failed";
   }

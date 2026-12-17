@@ -22,11 +22,6 @@ export const profile = {
   phone: "+91 7305605030",
   linkedinUrl: "https://www.linkedin.com/in/tyamuna0331",
   githubUrl: "https://github.com/T-Yamuna",
-  /**
-   * Formspree form ID (the part after https://formspree.io/f/).
-   * Until this is set, the contact form cannot deliver messages and says so.
-   */
-  formspreeFormId: "",
 };
 
 export const navItems = [
@@ -105,15 +100,15 @@ export const projects = [
     description: "A Netflix-inspired landing page built with HTML and CSS.",
     tech: ["HTML", "CSS"],
     codeUrl: "https://github.com/T-Yamuna/Landing_Page",
-    demoUrl: "",
+    demoUrl: "https://t-yamuna.github.io/Landing_Page/",
   },
   {
     title: "Mock Event Website",
     tag: "Web project",
     description: "A mock event website built with HTML and CSS.",
     tech: ["HTML", "CSS"],
-    codeUrl: "",
-    demoUrl: "",
+    codeUrl: "https://github.com/T-Yamuna/yamuna.html",
+    demoUrl: "https://t-yamuna.github.io/yamuna.html/",
   },
 ];
 

@@ -33,6 +33,6 @@ use the editor.
 
 - All portfolio content (text, links, contact details) lives in `src/data/portfolio.ts`; components read from it and hold no personal data. Why: one place to edit when real details arrive.
 - An unknown link or contact value is `""`, and `LinkButton` renders it as a disabled "coming soon" control. Never fill in a placeholder URL. Why: the owner forbids fake or broken links.
-- The contact form delivers through Formspree via `sendContactMessage` in `src/lib/contact.ts` (form ID in `profile.formspreeFormId`); the success message shows only on a confirmed `ok` response. Why: no fake success. Rules are covered by `src/test/contact.test.ts`.
+- The contact form delivers through FormSubmit via `sendContactMessage` in `src/lib/contact.ts`, addressed to `profile.email` (no key or account); the success message shows only when the response confirms `success`. Why: no fake success, and the owner has no form-service account. Rules are covered by `src/test/contact.test.ts`.
 - The home page is one route with in-page `#section` anchors; section ids come from `navItems`.
 - Colours and fonts are tokens in `src/styles.css`; components use token classes only.

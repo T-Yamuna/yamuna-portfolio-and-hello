@@ -29,15 +29,27 @@ describe("contact form delivery", () => {
   });
 
   it("reports sent only when the service confirms delivery", async () => {
-    const ok = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
-    expect(await sendContactMessage(valid, "abc123", ok)).toBe("sent");
-    expect(ok).toHaveBeenCalledWith("https://formspree.io/f/abc123", expect.objectContaining({ method: "POST" }));
+    const ok = vi.fn().mockResolvedValue(new Response('{"success":"true"}', { status: 200 }));
+    expect(await sendContactMessage(valid, "owner@example.com", ok)).toBe("sent");
+    expect(ok).toHaveBeenCalledWith(
+      "https://formsubmit.co/ajax/owner%40example.com",
+      expect.objectContaining({ method: "POST" }),
+    );
+    const sentBody = JSON.parse(ok.mock.calls[0]?.[1]?.body as string) as Record<string, string>;
+    expect(sentBody).toMatchObject(valid);
+  });
+
+  it("reports failure when the service answers without confirming delivery", async () => {
+    const unconfirmed = vi.fn().mockResolvedValue(
+      new Response('{"success":"false","message":"This form needs Activation."}', { status: 200 }),
+    );
+    expect(await sendContactMessage(valid, "owner@example.com", unconfirmed)).toBe("failed");
   });
 
   it("reports failure when the service rejects or is unreachable", async () => {
     const rejected = vi.fn().mockResolvedValue(new Response("{}", { status: 422 }));
-    expect(await sendContactMessage(valid, "abc123", rejected)).toBe("failed");
+    expect(await sendContactMessage(valid, "owner@example.com", rejected)).toBe("failed");
     const offline = vi.fn().mockRejectedValue(new Error("network"));
-    expect(await sendContactMessage(valid, "abc123", offline)).toBe("failed");
+    expect(await sendContactMessage(valid, "owner@example.com", offline)).toBe("failed");
   });
 });

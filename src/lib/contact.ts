@@ -59,7 +59,7 @@ export async function sendContactMessage(
       }),
     });
     if (!response.ok) return "failed";
-return "sent";
+    return "sent";
   } catch {
     return "failed";
   }

@@ -43,7 +43,10 @@ export function ContactForm() {
     }
     setErrors({});
     setStatus("sending");
-    const result = await sendContactMessage(checked.values, profile.email);
+    const result = await sendContactMessage(checked.values, {
+      web3formsKey: profile.web3formsAccessKey,
+      email: profile.email,
+    });
     setStatus(result);
     if (result === "sent") setValues(empty);
   };

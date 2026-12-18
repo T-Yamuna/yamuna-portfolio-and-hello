@@ -20,6 +20,11 @@ export const profile = {
   phone: "+91 7305605030",
   linkedinUrl: "https://www.linkedin.com/in/tyamuna0331",
   githubUrl: "https://github.com/T-Yamuna",
+  /**
+   * Web3Forms access key (safe to show in page code). With it the contact form
+   * sends in about a second; while it is "", the form uses the slower FormSubmit.
+   */
+  web3formsAccessKey: "",
 };
 
 export const navItems = [

@@ -21,35 +21,53 @@ describe("contact form validation", () => {
   });
 });
 
+const viaEmail = { web3formsKey: "", email: "owner@example.com" };
+const viaKey = { web3formsKey: "key-123", email: "owner@example.com" };
+const sentBody = (mock: ReturnType<typeof vi.fn>) =>
+  JSON.parse(mock.mock.calls[0]?.[1]?.body as string) as Record<string, string>;
+
 describe("contact form delivery", () => {
   it("never reports success when no delivery service is configured", async () => {
     const fetchImpl = vi.fn();
-    expect(await sendContactMessage(valid, "", fetchImpl)).toBe("not_configured");
+    expect(await sendContactMessage(valid, { web3formsKey: "", email: "" }, fetchImpl)).toBe("not_configured");
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("reports sent only when the service confirms delivery", async () => {
     const ok = vi.fn().mockResolvedValue(new Response('{"success":"true"}', { status: 200 }));
-    expect(await sendContactMessage(valid, "owner@example.com", ok)).toBe("sent");
+    expect(await sendContactMessage(valid, viaEmail, ok)).toBe("sent");
     expect(ok).toHaveBeenCalledWith(
       "https://formsubmit.co/ajax/owner%40example.com",
       expect.objectContaining({ method: "POST" }),
     );
-    const sentBody = JSON.parse(ok.mock.calls[0]?.[1]?.body as string) as Record<string, string>;
-    expect(sentBody).toMatchObject(valid);
+    expect(sentBody(ok)).toMatchObject(valid);
+  });
+
+  it("uses the faster key-based service when an access key is set", async () => {
+    const ok = vi.fn().mockResolvedValue(new Response('{"success":true}', { status: 200 }));
+    expect(await sendContactMessage(valid, viaKey, ok)).toBe("sent");
+    expect(ok).toHaveBeenCalledWith("https://api.web3forms.com/submit", expect.objectContaining({ method: "POST" }));
+    expect(sentBody(ok)).toMatchObject({
+      access_key: "key-123",
+      name: valid.name,
+      email: valid.email,
+      message: valid.message,
+    });
   });
 
   it("reports failure when the service answers without confirming delivery", async () => {
-    const unconfirmed = vi.fn().mockResolvedValue(
-      new Response('{"success":"false","message":"This form needs Activation."}', { status: 200 }),
-    );
-    expect(await sendContactMessage(valid, "owner@example.com", unconfirmed)).toBe("failed");
+    for (const delivery of [viaEmail, viaKey]) {
+      const unconfirmed = vi.fn().mockResolvedValue(
+        new Response('{"success":"false","message":"This form needs Activation."}', { status: 200 }),
+      );
+      expect(await sendContactMessage(valid, delivery, unconfirmed)).toBe("failed");
+    }
   });
 
   it("reports failure when the service rejects or is unreachable", async () => {
     const rejected = vi.fn().mockResolvedValue(new Response("{}", { status: 422 }));
-    expect(await sendContactMessage(valid, "owner@example.com", rejected)).toBe("failed");
+    expect(await sendContactMessage(valid, viaEmail, rejected)).toBe("failed");
     const offline = vi.fn().mockRejectedValue(new Error("network"));
-    expect(await sendContactMessage(valid, "owner@example.com", offline)).toBe("failed");
+    expect(await sendContactMessage(valid, viaKey, offline)).toBe("failed");
   });
 });

@@ -34,32 +34,46 @@ export function validateContact(
   return { ok: false, errors };
 }
 
+/** Where a message goes: a Web3Forms access key when there is one, else the inbox address. */
+export type ContactDelivery = { web3formsKey: string; email: string };
+
 /**
- * Delivers the message to the owner's inbox through FormSubmit, which needs
- * no account or key: the inbox address is the form's address. Reports "sent"
- * only when FormSubmit confirms it accepted the message; never assumes success.
+ * Delivers the message to the owner's inbox. With a Web3Forms access key it
+ * goes through Web3Forms; without one it goes through FormSubmit, which needs
+ * no key but holds its answer for 30 seconds to 2 minutes. Reports "sent" only
+ * when the service confirms it accepted the message; never assumes success.
  */
 export async function sendContactMessage(
   values: ContactValues,
-  recipientEmail: string,
+  delivery: ContactDelivery,
   fetchImpl: typeof fetch = fetch,
 ): Promise<ContactResult> {
-  const recipient = recipientEmail.trim();
-  if (!recipient) return "not_configured";
+  const key = delivery.web3formsKey.trim();
+  const recipient = delivery.email.trim();
+  if (!key && !recipient) return "not_configured";
+  const subject = `Portfolio message: ${values.subject}`;
+  const request = key
+    ? {
+        url: "https://api.web3forms.com/submit",
+        timeout: 20_000,
+        body: { access_key: key, ...values, subject, from_name: values.name },
+      }
+    : {
+        url: `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
+        // FormSubmit answers only once it has finished, which can take 2 minutes.
+        timeout: 150_000,
+        body: { ...values, _subject: subject, _template: "table" },
+      };
   try {
-    const response = await fetchImpl(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+    const response = await fetchImpl(request.url, {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
-      // Give up after a minute rather than leave the visitor on "Sending…" forever.
-      signal: AbortSignal.timeout(60_000),
-      body: JSON.stringify({
-        ...values,
-        _subject: `Portfolio message: ${values.subject}`,
-        _template: "table",
-      }),
+      signal: AbortSignal.timeout(request.timeout),
+      body: JSON.stringify(request.body),
     });
     if (!response.ok) return "failed";
-    return "sent";
+    const answer = (await response.json()) as { success?: unknown };
+    return answer.success === true || answer.success === "true" ? "sent" : "failed";
   } catch {
     return "failed";
   }

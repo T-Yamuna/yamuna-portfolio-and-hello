@@ -24,7 +24,7 @@ export const profile = {
    * Web3Forms access key (safe to show in page code). With it the contact form
    * sends in about a second; while it is "", the form uses the slower FormSubmit.
    */
-  web3formsAccessKey: "",
+  web3formsAccessKey: "785e817d-01b3-4b18-b2fb-0cfabc1a4998",
 };
 
 export const navItems = [
